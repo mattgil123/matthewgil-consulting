@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matthew Gil — AI Business Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0f0e0d;
+      --paper:  #f5f2ec;
+      --warm:   #e8e2d8;
+      --accent: #c8621a;
+      --muted:  #7a7368;
+      --serif:  'DM Serif Display', Georgia, serif;
+      --sans:   'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 128px;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 3rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--warm);
+      opacity: 0; animation: fadeDown .6s .1s ease forwards;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      letter-spacing: .01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 5rem;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 3rem;
+      opacity: 0; animation: fadeUp .8s .3s ease forwards;
+    }
+
+    .hero-eyebrow {
+      font-size: .75rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+    }
+
+    .hero-left h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 4.5vw, 5rem);
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-left h1 em { font-style: italic; color: var(--accent); }
+
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 38ch; margin-bottom: 2.8rem;
+    }
+
+    .cta-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--ink); color: var(--paper);
+      padding: .85rem 2rem; border-radius: 2px;
+      font-family: var(--sans); font-size: .85rem;
+      letter-spacing: .06em; text-transform: uppercase;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .btn-primary:hover { background: var(--accent); }
+
+    .btn-ghost {
+      font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      border-bottom: 1px solid var(--muted);
+      transition: color .2s, border-color .2s;
+    }
+    .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+    .hero-right {
+      position: relative;
+      background: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      opacity: 0; animation: fadeIn .9s .5s ease forwards;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,98,26,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,98,26,.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .hero-graphic {
+      position: relative; z-index: 1;
+      text-align: center; padding: 3rem;
+    }
+
+    .hero-graphic .big-number {
+      font-family: var(--serif);
+      font-size: clamp(5rem, 10vw, 11rem);
+      color: var(--accent);
+      opacity: .15;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .floating-tags { position: absolute; inset: 0; pointer-events: none; }
+
+    .tag {
+      position: absolute;
+      font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(245,242,236,.35);
+      border: 1px solid rgba(245,242,236,.12);
+      padding: .35rem .7rem; border-radius: 2px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .tag:nth-child(1) { top: 18%; left: 12%; animation-delay: 0s; }
+    .tag:nth-child(2) { top: 32%; right: 10%; animation-delay: 1.2s; }
+    .tag:nth-child(3) { top: 55%; left: 8%; animation-delay: 2.4s; }
+    .tag:nth-child(4) { top: 70%; right: 14%; animation-delay: .8s; }
+    .tag:nth-child(5) { top: 82%; left: 30%; animation-delay: 3s; }
+
+    .marquee-wrap {
+      border-top: 1px solid var(--warm);
+      border-bottom: 1px solid var(--warm);
+      overflow: hidden; padding: .75rem 0;
+      background: var(--warm);
+    }
+
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-track span {
+      font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--muted); flex-shrink: 0;
+    }
+
+    .marquee-dot { color: var(--accent) !important; font-size: .9rem !important; }
+
+    .services { padding: 7rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 3.5rem;
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--warm); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      background: var(--warm);
+      border: 1.5px solid var(--warm);
+    }
+
+    .service-card { background: var(--paper); padding: 2.5rem; transition: background .25s; }
+    .service-card:hover { background: #fff; }
+
+    .service-num {
+      font-family: var(--serif);
+      font-size: 2rem; color: var(--warm);
+      margin-bottom: 1.2rem;
+      user-select: none;
+    }
+
+    .service-card h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem; font-weight: 400;
+      margin-bottom: .8rem;
+    }
+
+    .service-card p { font-size: .9rem; color: var(--muted); line-height: 1.7; }
+
+    .approach { background: var(--ink); padding: 7rem 3rem; color: var(--paper); }
+
+    .approach-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 2fr; gap: 5rem;
+      align-items: start;
+    }
+
+    .approach .section-label { color: var(--accent); }
+    .approach .section-label::after { background: rgba(245,242,236,.12); }
+
+    .approach-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.15;
+      font-weight: 400;
+    }
+
+    .approach-title em { font-style: italic; color: var(--accent); }
+
+    .steps { display: flex; flex-direction: column; gap: 0; }
+
+    .step {
+      display: grid; grid-template-columns: 3rem 1fr;
+      gap: 1.5rem; align-items: start;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid rgba(245,242,236,.08);
+    }
+    .step:first-child { border-top: 1px solid rgba(245,242,236,.08); }
+
+    .step-num { font-family: var(--serif); font-size: .9rem; color: var(--accent); padding-top: .15rem; }
+
+    .step h4 { font-family: var(--sans); font-weight: 500; font-size: 1rem; margin-bottom: .4rem; color: var(--paper); }
+    .step p { font-size: .88rem; color: rgba(245,242,236,.55); line-height: 1.65; }
+
+    .why { padding: 7rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+    .why-text h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+      line-height: 1.15; margin-bottom: 1.5rem; font-weight: 400;
+    }
+
+    .why-text p { font-size: .95rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
+
+    .stat-stack { display: flex; flex-direction: column; gap: 2rem; }
+    .stat-item { border-left: 2px solid var(--accent); padding-left: 1.5rem; }
+    .stat-num { font-family: var(--serif); font-size: 2.8rem; color: var(--ink); line-height: 1; }
+    .stat-label { font-size: .8rem; color: var(--muted); letter-spacing: .05em; margin-top: .3rem; }
+
+    .cta-band { background: var(--accent); padding: 5rem 3rem; text-align: center; }
+
+    .cta-band h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      color: #fff; line-height: 1.1; font-weight: 400;
+      margin-bottom: 1.2rem;
+    }
+
+    .cta-band p { color: rgba(255,255,255,.75); margin-bottom: 2.5rem; font-size: 1rem; }
+
+    .btn-white {
+      display: inline-block;
+      background: #fff; color: var(--accent);
+      padding: .9rem 2.4rem; border-radius: 2px;
+      font-family: var(--sans); font-size: .85rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    .btn-white:hover { opacity: .85; }
+
+    footer {
+      background: var(--ink);
+      padding: 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      color: rgba(245,242,236,.35);
+      font-size: .78rem; letter-spacing: .06em;
+    }
+
+    footer a { color: rgba(245,242,236,.35); text-decoration: none; transition: color .2s; }
+    footer a:hover { color: var(--accent); }
+
+    @keyframes fadeUp  { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeDown{ from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+    @keyframes float   { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+    @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 3rem 1.5rem 2rem; }
+      .hero-right { min-height: 45vw; }
+      .approach-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .why-grid { grid-template-columns: 1fr; }
+      .services { padding: 5rem 1.5rem; }
+      .approach { padding: 5rem 1.5rem; }
+      .why { padding: 5rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Matthew Gil</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">AI Business Consulting</p>
+      <h1>Put&nbsp;AI to&nbsp;work<br>for&nbsp;your&nbsp;<em>business.</em></h1>
+      <p class="hero-sub">I help small businesses identify, adopt, and integrate AI tools that save time, cut costs, and unlock new growth — without the jargon.</p>
+      <div class="cta-row">
+        <a href="#contact" class="btn-primary">Book a Free Call</a>
+        <a href="#services" class="btn-ghost">See what I do</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="floating-tags">
+        <span class="tag">Automation</span>
+        <span class="tag">ChatGPT / Claude</span>
+        <span class="tag">Workflow Design</span>
+        <span class="tag">Cost Reduction</span>
+        <span class="tag">AI Strategy</span>
+      </div>
+      <div class="hero-graphic"><div class="big-number">AI</div></div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>AI Strategy</span><span class="marquee-dot">&middot;</span>
+      <span>Process Automation</span><span class="marquee-dot">&middot;</span>
+      <span>Tool Selection</span><span class="marquee-dot">&middot;</span>
+      <span>Workflow Design</span><span class="marquee-dot">&middot;</span>
+      <span>ChatGPT Integration</span><span class="marquee-dot">&middot;</span>
+      <span>Team Training</span><span class="marquee-dot">&middot;</span>
+      <span>ROI Analysis</span><span class="marquee-dot">&middot;</span>
+      <span>Small Business Focus</span><span class="marquee-dot">&middot;</span>
+      <span>AI Strategy</span><span class="marquee-dot">&middot;</span>
+      <span>Process Automation</span><span class="marquee-dot">&middot;</span>
+      <span>Tool Selection</span><span class="marquee-dot">&middot;</span>
+      <span>Workflow Design</span><span class="marquee-dot">&middot;</span>
+      <span>ChatGPT Integration</span><span class="marquee-dot">&middot;</span>
+      <span>Team Training</span><span class="marquee-dot">&middot;</span>
+      <span>ROI Analysis</span><span class="marquee-dot">&middot;</span>
+      <span>Small Business Focus</span><span class="marquee-dot">&middot;</span>
+    </div>
+  </div>
+
+  <section class="services" id="services">
+    <div class="section-label reveal">What I offer</div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <h3>AI Readiness Audit</h3>
+        <p>A deep look at your current processes to pinpoint exactly where AI can save the most time and money — before you spend a dollar on tools.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <h3>Tool Selection &amp; Setup</h3>
+        <p>Cutting through the noise to find the right AI tools for your specific needs — then getting them configured and running smoothly.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <h3>Workflow Automation</h3>
+        <p>Designing and building automated workflows that handle repetitive tasks — so you and your team can focus on the work that actually matters.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <h3>Team Training</h3>
+        <p>Practical, hands-on training that gets your team using AI tools confidently — not just theoretical overviews, but real skills they use the next day.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">05</div>
+        <h3>AI Strategy Roadmap</h3>
+        <p>A clear 6–12 month plan for integrating AI across your business — prioritized by impact, budgeted realistically, and built to scale.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">06</div>
+        <h3>Ongoing Advisory</h3>
+        <p>Stay ahead as the AI landscape evolves. Monthly check-ins, new tool reviews, and a trusted advisor in your corner as your needs grow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach" id="approach">
+    <div class="approach-inner">
+      <div>
+        <div class="section-label reveal">How it works</div>
+        <h2 class="approach-title reveal">Simple.<br>Practical.<br><em>Results-first.</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="step-num">01</span>
+          <div>
+            <h4>Discovery Call</h4>
+            <p>We talk through your business — what you do, where the friction is, and what you're hoping AI can help with. No prep needed on your end.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">02</span>
+          <div>
+            <h4>Assessment &amp; Recommendations</h4>
+            <p>I map your workflows and deliver a clear report: the highest-ROI opportunities, which tools fit, and a realistic cost/benefit breakdown.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">03</span>
+          <div>
+            <h4>Implementation</h4>
+            <p>We set up, test, and refine the chosen tools and automations together — moving at the pace that works for your team.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">04</span>
+          <div>
+            <h4>Handoff &amp; Support</h4>
+            <p>You leave fully equipped: trained, documented, and with an ongoing option to keep improving as AI capabilities continue to advance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="why-grid">
+      <div class="why-text reveal">
+        <h2>Built for small businesses, not enterprises.</h2>
+        <p>Most AI consulting is designed for large companies with large budgets. I work exclusively with small businesses — which means the tools I recommend are affordable, the timelines are realistic, and the advice is actually useful.</p>
+        <p>No buzzwords. No vague "AI transformation" promises. Just practical guidance that fits the way your business actually works.</p>
+      </div>
+      <div class="stat-stack">
+        <div class="stat-item reveal">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">AI tools evaluated for small business use</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-num">~40%</div>
+          <div class="stat-label">Average time savings identified in workflow audits</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-num">Free</div>
+          <div class="stat-label">Initial discovery call — no commitment required</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="contact">
+    <h2>Ready to see what AI<br>can do for your business?</h2>
+    <p>Book a free 30-minute call. No pressure, no pitch — just a real conversation.</p>
+    <a href="mailto:hello@matthewgil.com" class="btn-white">hello@matthewgil.com</a>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 Matthew Gil. All rights reserved.</span>
+    <span><a href="mailto:hello@matthewgil.com">hello@matthewgil.com</a></span>
+    <span>matthewgil.com</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
