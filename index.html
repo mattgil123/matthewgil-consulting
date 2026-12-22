@@ -102,6 +102,7 @@ article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 
 article:last-child{border-bottom:3px solid var(--ink)}
 h2{font-size:clamp(26px,3.4vw,40px);color:var(--red)}
 article p{font-size:18px;max-width:36em}
+.car{grid-column:1/-1;display:block;width:100%;height:auto;margin-top:18px;background:var(--sun)}
 .go{display:flex;flex-wrap:wrap;gap:2px 24px;margin-top:8px}
 .go a{padding-block:9px}
 @media(max-width:700px){article{grid-template-columns:minmax(0,1fr);padding-block:22px}article p{font-size:17px}}
@@ -139,6 +140,21 @@ article p{font-size:18px;max-width:36em}
   <article>
     <h2>Cars</h2>
     <div><p>My project is a 1967 Pontiac GTO. Right now it’s all about steering and suspension parts.</p></div>
+    <svg class="car" viewBox="0 0 760 250" role="img" aria-label="Side view drawing of a 1967 Pontiac GTO two-door hardtop">
+      <path fill="#d23f28" d="M0 214V150L120 96 230 140 380 70 520 132 640 88 760 140V214Z"/><path fill="#2b1511" d="M0 213H760V250H0Z"/>
+      <g transform="translate(60 34)">
+        <path fill="#2b1511" d="M126 148V138A51 51 0 0 1 228 138V148ZM471 148V138A51 51 0 0 1 573 138V148Z"/>
+        <path fill="#fff2d3" d="M20 140C14 128 12 104 17 90Q19 83 30 82L104 77C150 66 190 32 238 24Q276 18 318 21 330 22 339 29L398 72 462 74 478 67 508 71 514 77Q570 78 612 83 625 85 628 93L632 120Q631 134 620 141L571 144A49 49 0 0 0 473 144L470 153H230L226 140A49 47 0 0 0 128 140L126 147Q70 148 20 140Z"/>
+        <path fill="#2b1511" d="M190 73C206 54 230 37 254 33L312 30Q322 30 329 36L376 73Z"/>
+        <path fill="none" stroke="#fff2d3" stroke-width="4" d="M256 31 250 74M338 42V74"/>
+        <path fill="none" stroke="#1c6f70" stroke-width="4" stroke-linecap="round" d="M24 104C70 102 98 98 130 88 172 76 214 84 252 95 330 101 430 92 500 87 540 85 580 86 616 90"/>
+        <path fill="none" stroke="#2b1511" stroke-width="1.8" d="M250 74Q244 112 254 143M384 73Q392 110 386 143M104 77 190 74M480 72 508 75M262 104h16"/>
+        <path fill="#8f8a80" d="M232 143H469V152H232ZM10 114H40Q44 114 44 119T40 124H14Q8 122 10 114ZM600 122H632Q637 122 636 128T630 134H602Q597 133 597 128T600 122Z"/>
+        <path fill="#d23f28" d="M15 94H22V108H14Z"/><path fill="#f5b335" d="M620 95H628L629.500 104H620ZM620 107H630L631.500 115H620Z"/>
+        <g id="w1"><circle cx="177" cy="140" r="40" fill="#2b1511"/><circle cx="177" cy="140" r="32" fill="none" stroke="#d23f28" stroke-width="2.5"/><circle cx="177" cy="140" r="25" fill="#cfc8b8"/><circle cx="177" cy="140" r="17" fill="none" stroke="#2b1511" stroke-width="6" stroke-dasharray="11 10.36"/><circle cx="177" cy="140" r="7" fill="#8f8a80"/></g>
+        <use href="#w1" x="345"/>
+      </g>
+    </svg>
   </article>
 </main>
 
