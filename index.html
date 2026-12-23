@@ -103,11 +103,18 @@ article:last-child{border-bottom:3px solid var(--ink)}
 h2{font-size:clamp(26px,3.4vw,40px);color:var(--red)}
 article p{font-size:18px;max-width:36em}
 .car{grid-column:1/-1;display:block;width:100%;height:auto;margin-top:18px;background:var(--sun)}
+h3{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 6px;text-wrap:balance}
+time{display:block;font-size:16px;margin-top:6px}
 .go{display:flex;flex-wrap:wrap;gap:2px 24px;margin-top:8px}
 .go a{padding-block:9px}
 @media(max-width:700px){article{grid-template-columns:minmax(0,1fr);padding-block:22px}article p{font-size:17px}}
 </style>
 <main class="in">
+  <article id="latest">
+    <h2>Latest thought</h2>
+    <div><h3>From the dirt to the app</h3><p class="sum">Chamath Palihapitiya thinks AI will leave us with about ten giants. Here’s his theory, who he named, and who I’d add.</p><time datetime="2026-12-23">December 23, 2026</time>
+    <div class="go"><a href="https://matthewgil.substack.com/p/from-the-dirt-to-the-app">Read the article</a></div></div>
+  </article>
   <article>
     <h2>Arcade games</h2>
     <div><p>The old cabinet classics: Lunar Lander, Missile Command, BurgerTime. I make my own takes on them, and they run right in your browser.</p>
@@ -170,5 +177,26 @@ footer a{display:inline-block;padding-block:10px;font-size:18px;margin-right:24p
     <div><a href="mailto:hello@matthewgil.com">hello@matthewgil.com</a><a href="https://github.com/mattgil123">GitHub</a></div>
   </div>
 </footer>
+<script>
+// Shows the newest Substack article. If the feed can't be reached, the article written in the page above stays.
+{
+  const blog = 'https://matthewgil.substack.com/';
+  fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(blog + 'feed'))
+    .then(r => r.json())
+    .then(d => {
+      const post = d.items[0], box = document.getElementById('latest');
+      if (!post.title || !post.link.startsWith(blog)) return;
+      const plain = h => new DOMParser().parseFromString(h || '', 'text/html').body.textContent.trim();
+      const cut = t => t.length > 220 ? t.slice(0, 220).replace(/\s+\S*$/, '') + '…' : t;
+      const day = new Date(post.pubDate.replace(' ', 'T') + 'Z');
+      box.querySelector('h3').textContent = plain(post.title);
+      box.querySelector('.sum').textContent = cut(plain(post.description));
+      box.querySelector('time').dateTime = day.toISOString();
+      box.querySelector('time').textContent = day.toLocaleDateString('en-US', {dateStyle: 'long', timeZone: 'America/Chicago'});
+      box.querySelector('a').href = post.link;
+    })
+    .catch(() => {});
+}
+</script>
 </body>
 </html>
